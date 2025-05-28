@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dataset-container">
+    <h2>Dataset</h2>
+    <div class="teachers-grid" id="teachersGrid">
+    </div>
+    <button onclick="location.href='/main'" class="btn btn-primary back-btn glow-on-hover">Вернуться в меню</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dataset.js') }}"></script>
+{% endblock %}

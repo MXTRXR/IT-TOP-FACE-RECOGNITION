@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="recognize-container">
+    <h2>Распознаватель</h2>
+    <div class="upload-area" id="uploadArea">
+        <p>Загрузите фото</p>
+        <input type="file" id="recognitionImage" accept="image/*">
+    </div>
+    <div class="result-container" id="resultContainer" style="display: none;">
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recognize.js') }}"></script>
+{% endblock %}

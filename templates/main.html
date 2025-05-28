@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-menu">
+    <h2>Главное меню</h2>
+    <div class="menu-options">
+        <button onclick="location.href='/recognize'" class="btn btn-large btn-primary glow-on-hover pulse">НАЧАТЬ</button>
+        <button onclick="location.href='/dataset'" class="btn btn-large btn-secondary glow-on-hover">DATASET</button>
+        <button onclick="location.href='/add'" class="btn btn-large btn-tertiary glow-on-hover">ДОБАВИТЬ</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

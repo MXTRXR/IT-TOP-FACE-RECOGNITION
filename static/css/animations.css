@@ -1,0 +1,229 @@
+/* Enhanced Glow effect */
+.glow-on-hover {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+.glow-on-hover::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(
+        45deg,
+        var(--primary-color),
+        var(--primary-glow),
+        var(--secondary-color),
+        var(--primary-glow),
+        var(--primary-color)
+    );
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    border-radius: 14px;
+    animation: glowing 20s linear infinite;
+}
+
+.glow-on-hover:hover::before {
+    opacity: 0.8;
+}
+
+.glow-on-hover::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid var(--primary-glow);
+    border-radius: 16px;
+    animation: pulseGlow 3s infinite;
+    opacity: 0;
+    z-index: -1;
+}
+
+.glow-on-hover:hover::after {
+    opacity: 0.8;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+@keyframes pulseGlow {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    70% {
+        transform: scale(1.08, 1.15);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Enhanced Pulse animation */
+.pulse {
+    animation: pulse 3s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    transform-origin: center;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.8);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 20px rgba(138, 43, 226, 0);
+    }
+}
+
+/* Floating animation with depth */
+.floating {
+    animation: floating 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+@keyframes floating {
+    0%, 100% { 
+        transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    }
+    50% { 
+        transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+    }
+}
+
+/* 3D Fade in */
+.fade-in {
+    animation: fadeIn 1s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+    transform-style: preserve-3d;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(40px) rotateX(-10deg);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+/* Holographic rotate */
+.holo-rotate {
+    animation: holoRotate 12s linear infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes holoRotate {
+    from { 
+        transform: rotateY(0deg) rotateX(5deg);
+    }
+    to { 
+        transform: rotateY(360deg) rotateX(5deg);
+    }
+}
+
+/* Particle effect */
+.particle-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.particle-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at center,
+        rgba(179, 136, 255, 0.2) 0%,
+        transparent 70%
+    );
+    animation: particlePulse 4s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes particlePulse {
+    0% { 
+        opacity: 0.3;
+        transform: scale(0.95);
+    }
+    100% { 
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Neon text flicker */
+.neon-flicker {
+    animation: neonFlicker 3s infinite alternate;
+    text-shadow: 0 0 10px var(--primary-glow), 
+                 0 0 20px var(--primary-glow), 
+                 0 0 30px var(--primary-glow);
+}
+
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 10px var(--primary-glow), 
+                     0 0 20px var(--primary-glow), 
+                     0 0 30px var(--primary-glow),
+                     0 0 40px var(--primary-color);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+/* Gradient wave */
+.gradient-wave {
+    position: relative;
+    overflow: hidden;
+}
+
+.gradient-wave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(179, 136, 255, 0.1),
+        transparent
+    );
+    animation: wave 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes wave {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 3D Card tilt */
+.card-tilt {
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.card-tilt:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(5deg);
+}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="add-container">
+    <h2>Добавить нового человека</h2>
+    <form id="addTeacherForm">
+        <div class="form-group">
+            <label for="teacherName">ФИО</label>
+            <input type="text" id="teacherName" name="teacherName" required>
+        </div>
+        <div class="form-group">
+            <label for="teacherPosition">Специальность</label>
+            <input type="text" id="teacherPosition" name="teacherPosition" required>
+        </div>
+        <div class="form-group">
+            <label for="teacherInfo">Информация</label>
+            <textarea id="teacherInfo" name="teacherInfo" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="teacherImage">Загрузите фото</label>
+            <input type="file" id="teacherImage" name="teacherImage" accept="image/*" required>
+            <div class="image-preview" id="imagePreview"></div>
+        </div>
+        <button type="submit" class="btn btn-primary glow-on-hover">Добавить</button>
+    </form>
+    <button onclick="location.href='/main'" class="btn btn-secondary back-btn glow-on-hover">Отмена</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/add.js') }}"></script>
+{% endblock %}
