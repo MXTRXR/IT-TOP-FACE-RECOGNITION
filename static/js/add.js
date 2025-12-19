@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const teacherImageInput = document.getElementById('teacherImage');
     const imagePreview = document.getElementById('imagePreview');
     
-    // Preview image when selected
     teacherImageInput.addEventListener('change', function() {
         const file = this.files[0];
         if (file) {
